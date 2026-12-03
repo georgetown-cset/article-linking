@@ -186,8 +186,8 @@ with DAG(
         task_id="clean_corpus",
         pipeline_options={
             **dataflow_options,
-            "input_loc": f"gs://{bucket}/{tmp_dir}/union_meta/union*",
-            "output_loc": f"gs://{bucket}/{tmp_dir}/cleaned_meta/clean",
+            "input_dir": f"gs://{bucket}/{tmp_dir}/union_meta/union*",
+            "output_dir": f"gs://{bucket}/{tmp_dir}/cleaned_meta/clean",
             "fields_to_clean": "title,abstract,last_names",
         },
         dataflow_config=DataflowConfiguration(
@@ -478,8 +478,8 @@ with DAG(
         task_id="run_lid",
         pipeline_options={
             **lid_dataflow_options,
-            "input_loc": f"gs://{bucket}/{tmp_dir}/lid_input/lid_input*",
-            "output_loc": f"gs://{bucket}/{tmp_dir}/lid_output/lid",
+            "input_dir": f"gs://{bucket}/{tmp_dir}/lid_input/lid_input*",
+            "output_dir": f"gs://{bucket}/{tmp_dir}/lid_output/lid",
             "fields_to_lid": "title,abstract",
         },
         dataflow_config=DataflowConfiguration(
@@ -641,15 +641,15 @@ with DAG(
         python_callable=clean_backups,
     )
     success_alert = get_post_success("Article linkage update succeeded!", dag)
-    #trigger_affiliations = TriggerDagRunOperator(
+    # trigger_affiliations = TriggerDagRunOperator(
     #    task_id="trigger_affiliations",
     #    trigger_dag_id="affiliations",
-    #)
+    # )
 
-    #trigger_almanac_classifiers = TriggerDagRunOperator(
+    # trigger_almanac_classifiers = TriggerDagRunOperator(
     #    task_id="trigger_almanac_classifiers",
     #    trigger_dag_id="almanac_classifiers",
-    #)
+    # )
 
     curr_date = datetime.now().strftime("%Y%m%d")
     with open(
@@ -688,8 +688,8 @@ with DAG(
             >> pop_descriptions
             >> update_archive
             >> success_alert
-            #>> trigger_affiliations
-            #>> trigger_almanac_classifiers
+            # >> trigger_affiliations
+            # >> trigger_almanac_classifiers
         )
 
     # We don't show the "all metadata" table in the production dataset, but we do need to
